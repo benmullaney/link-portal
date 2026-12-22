@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔗</text></svg>" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>Link Portal</title>
+    <base target="_blank">
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #3b82f6;
+            --accent-color: #60a5fa;
+            --dark-bg: #0f172a;
+            --card-bg: #1e293b;
+            --hover-bg: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --border-color: #334155;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+
+        .header {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-section img {
+            width: 50px;
+            height: 50px;
+            filter: brightness(1.2);
+        }
+
+        .logo-section h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0;
+        }
+
+        .search-container {
+            position: relative;
+            flex: 1;
+            max-width: 400px;
+            min-width: 250px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 3rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+
+        .section {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .section-header {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-header::before {
+            content: '';
+            width: 4px;
+            height: 1.5rem;
+            background: linear-gradient(180deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            border-radius: 2px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+
+        .link-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .link-card:hover {
+            background: var(--hover-bg);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            border-color: var(--primary-color);
+        }
+
+        .link-card img {
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+            filter: brightness(1.1);
+        }
+
+        .link-card span {
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .info-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .info-card-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            padding: 0.875rem 1rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .info-card-body {
+            padding: 0;
+        }
+
+        .info-item {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            user-select: all;
+            transition: background 0.2s ease;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-item:hover {
+            background: var(--hover-bg);
+        }
+
+        .info-item a {
+            color: var(--accent-color);
+            text-decoration: none;
+            margin-left: 0.5rem;
+        }
+
+        .info-item a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .search-container {
+                max-width: 100%;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .d-none {
+            display: none !important;
+        }
+
+        mark {
+            background-color: #fbbf24;
+            color: #000;
+            padding: 0.125rem 0.25rem;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo-section">
+                <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔗</text></svg>" alt="Logo" />
+                <h1>Link Portal</h1>
+            </div>
+            <div class="search-container">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input" placeholder="Search tools and services...">
+            </div>
+        </div>
+
+        <div id="content">
+            <!-- Developer -->
+            <div class="section">
+                <h2 class="section-header">Developer</h2>
+                <div class="card-grid">
+                    <a href="https://github.com/" class="link-card">
+                        <img src="https://www.google.com/s2/favicons?domain=github.com&sz=64" alt="">
+                        <span>GitHub</span>
+                    </a>
+                    <a href="https://stackoverflow.com/" class="link-card">
+                        <img src="https://www.google.com/s2/favicons?domain=stackoverflow.com&sz=64" alt="">
+                        <span>Stack Overflow</span>
+                    </a>
+                    <a href="https://developer.mozilla.org/" class="link-card">
+                        <img src="https://www.google.com/s2/favicons?domain=developer.mozilla.org&sz=64" alt="">
+                        <span>MDN Web Docs</span>
+                    </a>
+                    <a href="https://hub.docker.com/" class="link-card">
+                        <img src="https://www.google.com/s2/favicons?domain=hub.docker.com&sz=64" alt="">
+                        <span>Docker Hub</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Cloud -->
+            <div class="section">
+                <h2 class="section-header">Cloud</h2>
+                <div class="card-grid">
+                    <a href="https://portal.azure.com/" class="link-card">
+                        <img src="https://www.google.com/s2/favicons?domain=azure.microsoft.com&sz=64" alt="">
+                        <span>Azure Portal</span>
+                    </a>
+                    <a href="https://console.aws.amazon.com/" class="link-card">
+                        <img src="https://www.google.com/s2/favicons?domain=aws.amazon.com&sz=64" alt="">
+                        <span>AWS Console</span>
+                    </a>
+                    <a href="https://dash.cloudflare.com/" class="link-card">
+                        <img src="https://www.google.com/s2/favicons?domain=cloudflare.com&sz=64" alt="">
+                        <span>Cloudflare</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Everyday -->
+            <div class="section">
+                <h2 class="section-header">Everyday</h2>
+                <div class="card-grid">
+                    <a href="https://www.google.com/" class="link-card">
+                        <img src="https://www.google.com/s2/favicons?domain=google.com&sz=64" alt="">
+                        <span>Google</span>
+                    </a>
+                    <a href="https://www.wikipedia.org/" class="link-card">
+                        <img src="https://www.google.com/s2/favicons?domain=wikipedia.org&sz=64" alt="">
+                        <span>Wikipedia</span>
+                    </a>
+                    <a href="https://www.youtube.com/" class="link-card">
+                        <img src="https://www.google.com/s2/favicons?domain=youtube.com&sz=64" alt="">
+                        <span>YouTube</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Server Information -->
+            <div class="section">
+                <h2 class="section-header">Server Information</h2>
+                <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));">
+                    <div class="info-card">
+                        <div class="info-card-header">DNS Servers</div>
+                        <div class="info-card-body">
+                            <div class="info-item">1.1.1.1</div>
+                            <div class="info-item">8.8.8.8</div>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-header">Secondary DNS</div>
+                        <div class="info-card-body">
+                            <div class="info-item">1.0.0.1</div>
+                            <div class="info-item">8.8.4.4</div>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-header">NTP Servers</div>
+                        <div class="info-card-body">
+                            <div class="info-item">pool.ntp.org</div>
+                            <div class="info-item">time.cloudflare.com</div>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-header">Certificate Servers</div>
+                        <div class="info-card-body">
+                            <a href="https://letsencrypt.org/"><div class="info-item">Let's Encrypt</div></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/mark.js@8.11.1/dist/mark.min.js"></script>
+    <script>
+        const content = document.getElementById('content');
+        const mark = new Mark(content);
+        const input = document.querySelector('.search-input');
+
+        document.addEventListener('keyup', function (e) {
+            if (e.key === '/' && document.activeElement !== input) {
+                e.preventDefault();
+                input.focus();
+            }
+        });
+
+        input.addEventListener('input', function () {
+            mark.unmark({
+                done: function () {
+                    mark.mark(input.value, {
+                        className: "bg-warning px-0",
+                        exclude: [".section-header"],
+                        done: function (n) {
+                            document.querySelectorAll(".card-grid > *").forEach(function (e) {
+                                const hasMatch = input.value === "" || e.querySelector("mark[data-markjs=true]") !== null;
+                                e.classList[hasMatch ? 'remove' : 'add']('d-none');
+                            });
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
